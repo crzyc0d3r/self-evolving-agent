@@ -1,4 +1,4 @@
-# self-evolving-agent
+# An agent that learns reusable skills across sessions
 
 A small, offline, from-scratch implementation of the **self-improving agent
 loop** popularized by persistent personal agents such as
@@ -50,25 +50,7 @@ here.)
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph SystemPrompt[System prompt each session]
-        SOUL[SOUL.md - slot 1]
-        MEM[MEMORY.md + USER.md snapshot]
-        CAT[Skill catalog - level 0]
-    end
-    SOUL --> A[MockAgent]
-    MEM --> A
-    CAT --> A
-    A -->|complex task, no skill| TE[Trial and error<br/>5+ tool calls]
-    TE -->|distill| SL[(SkillLibrary)]
-    TE -->|lesson| MEMW[MemoryStore.append<br/>consolidate at 80%]
-    A -->|similar task| LOAD[Level 1: load full skill]
-    SL --> LOAD
-    CUR[Curator pass] -->|snapshot tar.gz| SNAP[(snapshots/)]
-    CUR -->|30d stale / 90d archive| SL
-    CUR -.->|never touches| PIN[pinned and bundled skills]
-```
+![An agent that learns reusable skills across sessions · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

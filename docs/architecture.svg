@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1156" height="910" viewBox="0 0 1156 910" role="img" aria-labelledby="title description">
+  <title id="title">An agent that learns reusable skills across sessions · Architecture and data flow</title>
+  <desc id="description">SOUL.md - slot 1 → MockAgent. MEMORY.md + USER.md snapshot → MockAgent. Skill catalog - level 0 → MockAgent. MockAgent → Trial and error 5+ tool calls (complex task, no skill). Trial and error 5+ tool calls → SkillLibrary (distill). Trial and error 5+ tool calls → MemoryStore.append consolidate at 80% (lesson). MockAgent → Level 1: load full skill (similar task). SkillLibrary → Level 1: load full skill. Curator pass → snapshots/ (snapshot tar.gz). Curator pass → SkillLibrary (30d stale / 90d archive). Curator pass → pinned and bundled skills (never touches).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-file" class="glyph"><path d="M4 10h16l5 6h19v25H4ZM4 22h40M12 31h13"/></g>
+  </defs>
+  <rect x="1" y="1" width="1154" height="908" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="9.77" y="8" width="617" height="273" rx="17"/>
+    <g class="gray"><path d="M66.27,138.42 C46.58,150.05 28.25,165.3 16.77,185 -4.7,221.87 -6.23,245.06 16.77,281 26.5,296.2 40.78,307.89 56.57,316.87" class="edge-bg"/><path d="M66.27,138.42 C46.58,150.05 28.25,165.3 16.77,185 -4.7,221.87 -6.23,245.06 16.77,281 26.5,296.2 40.78,307.89 56.57,316.87" class="edge"/><polygon class="arrow" points="57.89,313.5 65.39,321.42 54.58,319.9"/></g>
+    <g class="gray"><path d="M367.11,261.43 C331.13,275.97 289.93,292.61 253.65,307.27" class="edge-bg"/><path d="M367.11,261.43 C331.13,275.97 289.93,292.61 253.65,307.27" class="edge"/><polygon class="arrow" points="255.07,310.58 244.17,311.1 252.37,303.9"/></g>
+    <g class="gray"><path d="M157.77,257.34 C157.77,270.11 157.77,284.94 157.77,298.78" class="edge-bg"/><path d="M157.77,257.34 C157.77,270.11 157.77,284.94 157.77,298.78" class="edge"/><polygon class="arrow" points="161.38,298.47 157.77,308.77 154.17,298.47"/></g>
+    <g class="gray"><path d="M246.57,375.41 C332.75,402.1 467.59,444.08 597.95,485.75" class="edge-bg"/><path d="M246.57,375.41 C332.75,402.1 467.59,444.08 597.95,485.75" class="edge"/><polygon class="arrow" points="598.91,482.27 607.62,488.85 596.71,489.14"/></g>
+    <g class="gray"><path d="M699.14,562.48 C688.91,588.13 672.32,621.44 648.77,644 640.63,651.81 631.28,658.76 621.43,664.91" class="edge-bg"/><path d="M699.14,562.48 C688.91,588.13 672.32,621.44 648.77,644 640.63,651.81 631.28,658.76 621.43,664.91" class="edge"/><polygon class="arrow" points="623.33,667.97 612.62,670.04 619.71,661.74"/></g>
+    <g class="gray"><path d="M765.75,562.31 C806.36,590.37 862.19,628.96 905.34,658.78" class="edge-bg"/><path d="M765.75,562.31 C806.36,590.37 862.19,628.96 905.34,658.78" class="edge"/><polygon class="arrow" points="907.2,655.68 913.63,664.51 903.1,661.61"/></g>
+    <g class="gray"><path d="M159.18,381.4 C162.67,464.27 171.73,679.53 175.78,775.56" class="edge-bg"/><path d="M159.18,381.4 C162.67,464.27 171.73,679.53 175.78,775.56" class="edge"/><polygon class="arrow" points="179.37,775.26 176.2,785.71 172.17,775.57"/></g>
+    <g class="gray"><path d="M436.37,735.95 C429.4,738.35 422.47,740.72 415.77,743 375.27,756.81 330.84,771.79 291.44,785.02" class="edge-bg"/><path d="M436.37,735.95 C429.4,738.35 422.47,740.72 415.77,743 375.27,756.81 330.84,771.79 291.44,785.02" class="edge"/><polygon class="arrow" points="292.65,788.42 281.74,788.27 290.36,781.58"/></g>
+    <g class="gray"><path d="M585.73,557.68 C614.56,568.59 640.08,579.4 644.77,585 690.79,639.92 627.81,690.7 676.77,743 703.41,771.45 796.76,793.65 871.22,807.37" class="edge-bg"/><path d="M585.73,557.68 C614.56,568.59 640.08,579.4 644.77,585 690.79,639.92 627.81,690.7 676.77,743 703.41,771.45 796.76,793.65 871.22,807.37" class="edge"/><polygon class="arrow" points="871.51,803.76 881.01,809.14 870.23,810.86"/></g>
+    <g class="gray"><path d="M490.6,558.25 C489.81,582.35 490.38,615.56 496.77,644 497.78,648.49 499.12,653.05 500.67,657.57" class="edge-bg"/><path d="M490.6,558.25 C489.81,582.35 490.38,615.56 496.77,644 497.78,648.49 499.12,653.05 500.67,657.57" class="edge"/><polygon class="arrow" points="504.01,656.22 504.35,667.13 497.28,658.81"/></g>
+    <g class="violet"><path d="M419.18,558.32 C339.99,598.9 231.93,670.98 283.77,743 302.62,769.18 330.43,786.92 360.48,798.9" class="edge-bg"/><path d="M419.18,558.32 C339.99,598.9 231.93,670.98 283.77,743 302.62,769.18 330.43,786.92 360.48,798.9" class="edge dash"/><polygon class="arrow" points="361.37,795.39 369.78,802.33 358.87,802.15"/></g>
+    <rect fill="var(--cluster)" x="185.77" y="12" width="265" height="34" rx="8"/><text x="318.27" y="34.6" class="head">System prompt each session</text>
+    <g class="blue"><rect class="node" x="47.77" y="70" width="220" height="68" rx="14"/><circle class="well" cx="78.77" cy="104" r="20"/><use xlink:href="#i-file" transform="translate(65.57,90.8) scale(.55)"/><text x="178.77" y="110" class="main">SOUL.md - slot 1</text></g>
+    <g class="blue"><rect class="node" x="312.27" y="185" width="295" height="76" rx="14"/><circle class="well" cx="343.27" cy="223" r="20"/><use xlink:href="#i-file" transform="translate(330.07,209.8) scale(.55)"/><text x="480.77" y="217.5" class="main">MEMORY.md + USER.md</text><text x="480.77" y="240.5" class="main">snapshot</text></g>
+    <g class="blue"><rect class="node" x="30.27" y="189" width="255" height="68" rx="14"/><circle class="well" cx="61.27" cy="223" r="20"/><use xlink:href="#i-doc" transform="translate(48.07,209.8) scale(.55)"/><text x="178.77" y="229" class="main">Skill catalog - level 0</text></g>
+    <g class="violet"><rect class="node" x="69.27" y="313" width="177" height="68" rx="14"/><circle class="well" cx="100.27" cy="347" r="20"/><use xlink:href="#i-chip" transform="translate(87.07,333.8) scale(.55)"/><text x="178.77" y="353" class="main">MockAgent</text></g>
+    <g class="green"><rect class="node" x="611.77" y="486" width="200" height="76" rx="14"/><circle class="well" cx="642.77" cy="524" r="20"/><use xlink:href="#i-bars" transform="translate(629.57,510.8) scale(.55)"/><text x="732.77" y="518.5" class="main">Trial and error</text><text x="732.77" y="541.5" class="sub">5+ tool calls</text></g>
+    <g class="green"><rect class="node" x="436.77" y="671" width="172" height="68" rx="14"/><circle class="well" cx="467.77" cy="705" r="20"/><use xlink:href="#i-db" transform="translate(454.57,691.8) scale(.55)"/><text x="543.77" y="711" class="main">SkillLibrary</text></g>
+    <g class="green"><rect class="node" x="837.77" y="667" width="266" height="76" rx="14"/><circle class="well" cx="868.77" cy="705" r="20"/><use xlink:href="#i-db" transform="translate(855.57,691.8) scale(.55)"/><text x="991.77" y="699.5" class="main">MemoryStore.append</text><text x="991.77" y="722.5" class="sub">consolidate at 80%</text></g>
+    <g class="green"><rect class="node" x="51.27" y="790" width="253" height="68" rx="14"/><circle class="well" cx="82.27" cy="824" r="20"/><use xlink:href="#i-check" transform="translate(69.07,810.8) scale(.55)"/><text x="198.77" y="830" class="main">Level 1: load full skill</text></g>
+    <g class="blue"><rect class="node" x="400.27" y="490" width="185" height="68" rx="14"/><circle class="well" cx="431.27" cy="524" r="20"/><use xlink:href="#i-doc" transform="translate(418.07,510.8) scale(.55)"/><text x="513.77" y="530" class="main">Curator pass</text></g>
+    <g class="green"><rect class="node" x="885.27" y="790" width="171" height="68" rx="14"/><circle class="well" cx="916.27" cy="824" r="20"/><use xlink:href="#i-db" transform="translate(903.07,810.8) scale(.55)"/><text x="991.77" y="830" class="main">snapshots/</text></g>
+    <g class="green"><rect class="node" x="373.77" y="790" width="298" height="68" rx="14"/><circle class="well" cx="404.77" cy="824" r="20"/><use xlink:href="#i-check" transform="translate(391.57,810.8) scale(.55)"/><text x="543.77" y="830" class="main">pinned and bundled skills</text></g>
+    <g class="gray"><rect class="pill" x="518.51" y="408" width="153" height="51" rx="10"/><text x="595.01" y="428.6" class="badge">complex task, no</text><text x="595.01" y="449.6" class="badge">skill</text></g>
+    <g class="gray"><rect class="pill" x="692.09" y="599.5" width="64" height="30" rx="10"/><text x="724.09" y="620.1" class="badge">distill</text></g>
+    <g class="gray"><rect class="pill" x="883.61" y="599.5" width="71" height="30" rx="10"/><text x="919.11" y="620.1" class="badge">lesson</text></g>
+    <g class="gray"><rect class="pill" x="174.06" y="599.5" width="109" height="30" rx="10"/><text x="228.56" y="620.1" class="badge">similar task</text></g>
+    <g class="gray"><rect class="pill" x="680.77" y="690" width="140" height="30" rx="10"/><text x="750.77" y="710.6" class="badge">snapshot tar.gz</text></g>
+    <g class="gray"><rect class="pill" x="500.77" y="589" width="138" height="51" rx="10"/><text x="569.77" y="609.6" class="badge">30d stale / 90d</text><text x="569.77" y="630.6" class="badge">archive</text></g>
+    <g class="violet"><rect class="pill" x="287.77" y="690" width="131" height="30" rx="10"/><text x="353.27" y="710.6" class="badge">never touches</text></g>
+  </g>
+</svg>
